@@ -1,0 +1,1034 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Anastasia Samuel | Creative Web & Graphic Designer</title>
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Google Fonts: Playfair Display (Headings) & Inter (Body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+
+  <!-- Tailwind Custom Configuration -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            blush: {
+              50: '#FFF8F9',
+              100: '#FDECEF',
+              200: '#FAD7DF',
+              300: '#F4B4C3',
+              400: '#E9859E',
+              500: '#D65C7D',
+              600: '#BA3F62',
+              700: '#9B2F4F',
+            },
+            cream: '#FFFDFB',
+            mauve: '#8E6B7B',
+            charcoal: '#2D2428',
+            rosegold: '#C88E99',
+          },
+          fontFamily: {
+            serif: ['"Playfair Display"', 'Georgia', 'serif'],
+            sans: ['Inter', 'system-ui', 'sans-serif'],
+          },
+          boxShadow: {
+            soft: '0 10px 40px -10px rgba(214, 92, 125, 0.14)',
+            glass: '0 8px 32px 0 rgba(186, 63, 98, 0.08)',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Custom Subtle Animations & Glassmorphism */
+    body {
+      background-color: #FFFDFB;
+      color: #2D2428;
+      overflow-x: hidden;
+    }
+
+    .glass-nav {
+      background: rgba(255, 253, 251, 0.85);
+      backdrop-filter: blur(12px);
+      -webkit-backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(244, 180, 195, 0.35);
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.82);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 1px solid rgba(244, 180, 195, 0.45);
+    }
+
+    .hero-blob {
+      position: absolute;
+      border-radius: 50%;
+      filter: blur(70px);
+      opacity: 0.55;
+      z-index: 0;
+      pointer-events: none;
+    }
+
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    .animate-float {
+      animation: floatSlow 5s ease-in-out infinite;
+    }
+
+    .portfolio-card {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.35s ease;
+    }
+
+    .portfolio-card:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 18px 40px -12px rgba(214, 92, 125, 0.22);
+    }
+
+    .portfolio-card.hidden-item {
+      display: none;
+    }
+
+    /* Smooth Lightbox Fade */
+    #lightbox-modal.active {
+      display: flex;
+      animation: fadeIn 0.25s ease forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Toast Notification */
+    #toast {
+      transform: translateY(120%);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.35s ease;
+      opacity: 0;
+    }
+    #toast.show {
+      transform: translateY(0);
+      opacity: 1;
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-blush-200 selection:text-charcoal">
+
+  <!-- ==================== 1. NAVIGATION BAR ==================== -->
+  <header class="sticky top-0 z-50 glass-nav transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex items-center justify-between h-20">
+        <!-- Brand / Logo -->
+        <a href="#home" class="flex items-center gap-2.5 group">
+          <span class="w-10 h-10 rounded-full bg-gradient-to-br from-blush-300 to-blush-500 flex items-center justify-center text-white font-serif font-bold text-lg shadow-sm group-hover:scale-105 transition-transform">
+            AS
+          </span>
+          <div class="leading-tight">
+            <span class="font-serif text-xl font-bold text-charcoal tracking-tight block">Anastasia Samuel</span>
+            <span class="text-[11px] uppercase tracking-widest text-mauve font-medium hidden sm:block">Web & Graphic Designer</span>
+          </div>
+        </a>
+
+        <!-- Desktop Navigation Links -->
+        <nav class="hidden md:flex items-center gap-8 text-sm font-medium text-charcoal/80">
+          <a href="#home" class="hover:text-blush-600 transition-colors">Home</a>
+          <a href="#about" class="hover:text-blush-600 transition-colors">About</a>
+          <a href="#skills" class="hover:text-blush-600 transition-colors">CIT Skills</a>
+          <a href="#portfolio" class="hover:text-blush-600 transition-colors">Portfolio</a>
+          <a href="#contact" class="hover:text-blush-600 transition-colors">Contact</a>
+        </nav>
+
+        <!-- Hire Me Button & Mobile Toggle -->
+        <div class="flex items-center gap-3">
+          <a
+            href="https://www.freelancer.pk/u/anastasias76"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="hidden sm:inline-flex items-center gap-2 bg-gradient-to-r from-blush-500 to-blush-600 hover:from-blush-600 hover:to-blush-700 text-white text-sm font-semibold px-5 py-2.5 rounded-full shadow-soft transition-all hover:scale-105"
+          >
+            <i class="fa-solid fa-sparkles text-xs"></i>
+            Hire Me
+          </a>
+
+          <!-- Mobile Hamburger Button -->
+          <button
+            id="mobile-menu-btn"
+            aria-label="Toggle Menu"
+            class="md:hidden w-10 h-10 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center hover:bg-blush-200 transition-colors"
+          >
+            <i class="fa-solid fa-bars text-lg" id="mobile-menu-icon"></i>
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Mobile Dropdown Menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-cream/95 border-t border-blush-100 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+      <a href="#home" class="mobile-link block px-4 py-2.5 rounded-xl text-charcoal font-medium hover:bg-blush-100">Home</a>
+      <a href="#about" class="mobile-link block px-4 py-2.5 rounded-xl text-charcoal font-medium hover:bg-blush-100">About</a>
+      <a href="#skills" class="mobile-link block px-4 py-2.5 rounded-xl text-charcoal font-medium hover:bg-blush-100">CIT Skills</a>
+      <a href="#portfolio" class="mobile-link block px-4 py-2.5 rounded-xl text-charcoal font-medium hover:bg-blush-100">Portfolio</a>
+      <a href="#contact" class="mobile-link block px-4 py-2.5 rounded-xl text-charcoal font-medium hover:bg-blush-100">Contact</a>
+      <a
+        href="https://www.freelancer.pk/u/anastasias76"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="mt-3 flex items-center justify-center gap-2 bg-gradient-to-r from-blush-500 to-blush-600 text-white font-semibold px-5 py-3 rounded-full shadow-soft"
+      >
+        <i class="fa-solid fa-briefcase"></i>
+        Hire Me on Freelancer
+      </a>
+    </div>
+  </header>
+
+  <!-- ==================== 2. HERO SECTION ==================== -->
+  <section id="home" class="relative pt-14 pb-20 lg:pt-24 lg:pb-28 overflow-hidden bg-gradient-to-b from-blush-50 via-cream to-cream">
+    <!-- Decorative Pastel Blobs -->
+    <div class="hero-blob w-72 h-72 sm:w-96 sm:h-96 bg-blush-200 -top-16 -left-20"></div>
+    <div class="hero-blob w-80 h-80 sm:w-[28rem] sm:h-[28rem] bg-blush-100 top-10 -right-24"></div>
+
+    <div class="relative z-10 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Hero Text Content -->
+        <div class="lg:col-span-7 text-center lg:text-left">
+          <!-- Status Badge -->
+          <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/90 border border-blush-200 shadow-sm mb-6">
+            <span class="relative flex h-2.5 w-2.5">
+              <span class="animate-ping absolute inline-flex h-full w-full rounded-full bg-emerald-400 opacity-75"></span>
+              <span class="relative inline-flex rounded-full h-2.5 w-2.5 bg-emerald-500"></span>
+            </span>
+            <span class="text-xs font-semibold text-mauve tracking-wide uppercase">Open for Freelance Projects</span>
+          </div>
+
+          <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-charcoal leading-[1.15] mb-6">
+            Creative <span class="text-blush-600 italic">Web</span> &amp; <span class="text-blush-600 italic">Graphic</span> Designer
+          </h1>
+
+          <p class="text-base sm:text-lg text-charcoal/75 max-w-2xl mx-auto lg:mx-0 leading-relaxed mb-8">
+            Hi, I’m <strong class="text-charcoal font-semibold">Anastasia Samuel</strong> — a dedicated designer &amp; front-end developer trained with a
+            <strong class="text-blush-700 font-semibold">CIT (Certificate in Information Technology)</strong>. I craft responsive
+            <span class="font-medium text-charcoal">HTML5 &amp; CSS3</span> websites alongside eye-catching
+            <span class="font-medium text-charcoal">Adobe Photoshop &amp; Canva</span> visuals that help your business shine.
+          </p>
+
+          <!-- CTA Buttons -->
+          <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+            <a
+              href="https://www.freelancer.pk/u/anastasias76"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2.5 bg-gradient-to-r from-blush-500 to-blush-600 hover:from-blush-600 hover:to-blush-700 text-white font-semibold px-8 py-4 rounded-full shadow-soft transition-all hover:scale-[1.03]"
+            >
+              <i class="fa-solid fa-paper-plane"></i>
+              Order on Freelancer
+            </a>
+            <a
+              href="#portfolio"
+              class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-white hover:bg-blush-50 text-charcoal border border-blush-300 font-semibold px-8 py-4 rounded-full shadow-sm transition-all"
+            >
+              View My Work
+              <i class="fa-solid fa-arrow-down text-blush-500 text-sm"></i>
+            </a>
+          </div>
+
+          <!-- Quick Trust Indicators -->
+          <div class="mt-10 pt-8 border-t border-blush-200/70 flex flex-wrap items-center justify-center lg:justify-start gap-6 text-sm text-mauve">
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-certificate text-blush-500"></i>
+              <span>CIT Certified</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-laptop-code text-blush-500"></i>
+              <span>Responsive HTML5/CSS3</span>
+            </div>
+            <div class="flex items-center gap-2">
+              <i class="fa-solid fa-shield-heart text-blush-500"></i>
+              <span>Safe Freelancer Orders</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Decorative Visual Card -->
+        <div class="lg:col-span-5 flex justify-center">
+          <div class="relative w-full max-w-sm">
+            <!-- Soft Back Layer -->
+            <div class="absolute inset-0 bg-gradient-to-br from-blush-200 to-blush-300 rounded-[2rem] rotate-3 opacity-60"></div>
+
+            <!-- Main Glass Profile Card -->
+            <div class="relative glass-card rounded-[2rem] p-7 sm:p-8 shadow-soft">
+              <div class="flex items-center justify-between mb-6">
+                <span class="px-3 py-1 rounded-full bg-blush-100 text-blush-700 text-xs font-semibold">
+                  Freelancer ID: @anastasias76
+                </span>
+                <span class="w-8 h-8 rounded-full bg-blush-50 flex items-center justify-center text-blush-500">
+                  <i class="fa-solid fa-heart"></i>
+                </span>
+              </div>
+
+              <!-- Stylish Monogram Avatar -->
+              <div class="w-28 h-28 mx-auto rounded-full bg-gradient-to-br from-blush-300 via-blush-400 to-blush-600 p-1 shadow-md mb-5">
+                <div class="w-full h-full rounded-full bg-blush-50 flex items-center justify-center">
+                  <span class="font-serif text-4xl font-bold text-blush-600">AS</span>
+                </div>
+              </div>
+
+              <div class="text-center mb-6">
+                <h2 class="font-serif text-2xl font-bold text-charcoal">Anastasia Samuel</h2>
+                <p class="text-sm text-mauve mt-1">Web Designer • Front-End • Graphic Design</p>
+              </div>
+
+              <!-- Skill Pills -->
+              <div class="flex flex-wrap justify-center gap-2 mb-6">
+                <span class="px-3 py-1 rounded-full bg-white border border-blush-200 text-xs font-medium text-charcoal/80">HTML5 &amp; CSS3</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-blush-200 text-xs font-medium text-charcoal/80">Photoshop</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-blush-200 text-xs font-medium text-charcoal/80">Canva</span>
+                <span class="px-3 py-1 rounded-full bg-white border border-blush-200 text-xs font-medium text-charcoal/80">MS Office</span>
+              </div>
+
+              <a
+                href="https://www.freelancer.pk/u/anastasias76"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="block w-full text-center py-3 rounded-xl bg-blush-100 hover:bg-blush-200 text-blush-700 font-semibold text-sm transition-colors"
+              >
+                Visit Freelancer Profile <i class="fa-solid fa-arrow-up-right-from-square ml-1 text-xs"></i>
+              </a>
+            </div>
+
+            <!-- Floating Mini Badge -->
+            <div class="animate-float absolute -bottom-5 -left-4 sm:-left-8 bg-white rounded-2xl px-4 py-3 shadow-soft border border-blush-100 flex items-center gap-3">
+              <div class="w-10 h-10 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center">
+                <i class="fa-solid fa-wand-magic-sparkles"></i>
+              </div>
+              <div class="leading-tight">
+                <p class="text-xs font-bold text-charcoal">Open for Projects</p>
+                <p class="text-[11px] text-mauve">Fast &amp; Creative Delivery</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 3. ABOUT ME SECTION ==================== -->
+  <section id="about" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+        <!-- Left Decorative Highlights -->
+        <div class="lg:col-span-5 grid grid-cols-2 gap-4">
+          <div class="bg-blush-50 rounded-3xl p-6 border border-blush-100">
+            <div class="w-11 h-11 rounded-2xl bg-white text-blush-600 flex items-center justify-center shadow-sm mb-4">
+              <i class="fa-solid fa-award text-lg"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-charcoal mb-1">CIT Trained</h3>
+            <p class="text-xs text-mauve leading-relaxed">Strong technical foundation in web, graphics &amp; office automation.</p>
+          </div>
+
+          <div class="bg-blush-100/70 rounded-3xl p-6 border border-blush-200/60 mt-6">
+            <div class="w-11 h-11 rounded-2xl bg-white text-blush-600 flex items-center justify-center shadow-sm mb-4">
+              <i class="fa-solid fa-palette text-lg"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-charcoal mb-1">Creative Eye</h3>
+            <p class="text-xs text-mauve leading-relaxed">Modern pastel aesthetics, clean layouts &amp; crisp branding.</p>
+          </div>
+
+          <div class="bg-cream rounded-3xl p-6 border border-blush-200/70">
+            <div class="w-11 h-11 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center mb-4">
+              <i class="fa-solid fa-mobile-screen-button text-lg"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-charcoal mb-1">Responsive</h3>
+            <p class="text-xs text-mauve leading-relaxed">Websites that look elegant on phones, tablets &amp; desktops.</p>
+          </div>
+
+          <div class="bg-blush-50 rounded-3xl p-6 border border-blush-100 mt-6">
+            <div class="w-11 h-11 rounded-2xl bg-white text-blush-600 flex items-center justify-center shadow-sm mb-4">
+              <i class="fa-solid fa-handshake-angle text-lg"></i>
+            </div>
+            <h3 class="font-serif text-xl font-bold text-charcoal mb-1">Trustworthy</h3>
+            <p class="text-xs text-mauve leading-relaxed">Clear communication &amp; safe ordering through Freelancer.com.</p>
+          </div>
+        </div>
+
+        <!-- Right About Copy -->
+        <div class="lg:col-span-7">
+          <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-blush-600 mb-3">About Me</span>
+          <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mb-6">
+            A Creative Partner You Can <span class="text-blush-600 italic">Trust</span> With Your Next Project
+          </h2>
+          <p class="text-charcoal/80 leading-relaxed mb-4">
+            Welcome! I’m <strong>Anastasia Samuel</strong>, a passionate Web Designer, Front-End Developer, and Graphic Designer equipped with a <strong>Certificate in Information Technology (CIT)</strong>. I love turning ideas into clean, memorable digital experiences—whether that’s a multi-page business website, a product bottle label, or a scroll-stopping social media banner.
+          </p>
+          <p class="text-charcoal/80 leading-relaxed mb-8">
+            When you hire me, you’re getting someone who cares deeply about every pixel, listens closely to your vision, and delivers on time. You can safely review my creative portfolio and place your order directly through my verified Freelancer.com profile.
+          </p>
+
+          <div class="flex flex-wrap items-center gap-4">
+            <a
+              href="https://www.freelancer.pk/u/anastasias76"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="inline-flex items-center gap-2 bg-charcoal hover:bg-blush-600 text-white text-sm font-semibold px-6 py-3.5 rounded-full transition-colors"
+            >
+              <i class="fa-solid fa-user-check"></i>
+              Trust &amp; Hire on Freelancer
+            </a>
+            <a
+              href="#skills"
+              class="inline-flex items-center gap-2 text-blush-600 hover:text-blush-700 font-semibold text-sm px-4 py-3"
+            >
+              Explore My CIT Skills <i class="fa-solid fa-arrow-right"></i>
+            </a>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 4. CIT COURSE SKILLS SECTION ==================== -->
+  <section id="skills" class="py-20 bg-gradient-to-b from-blush-50/70 to-cream">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-14">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-blush-600 mb-3">Certificate in Information Technology</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mb-4">My CIT Course Skills</h2>
+        <p class="text-charcoal/75">
+          A well-rounded blend of front-end web development, creative graphic design, office productivity, and modern tools.
+        </p>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+        <!-- Skill Card 1: Web Designing -->
+        <div class="bg-white rounded-3xl p-7 border border-blush-200/70 shadow-sm hover:shadow-soft transition-all group">
+          <div class="w-14 h-14 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-code text-2xl"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Web Designing</h3>
+          <p class="text-sm text-mauve mb-5 leading-relaxed">Clean, structured, and mobile-friendly websites crafted with modern front-end standards.</p>
+          <ul class="space-y-2.5 text-sm text-charcoal/85">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> HTML5 &amp; CSS3</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> Responsive Layouts</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> VS Code Workflow</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> jQuery Basics</li>
+          </ul>
+        </div>
+
+        <!-- Skill Card 2: Graphic Design -->
+        <div class="bg-white rounded-3xl p-7 border border-blush-200/70 shadow-sm hover:shadow-soft transition-all group">
+          <div class="w-14 h-14 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-pen-nib text-2xl"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Graphic Design</h3>
+          <p class="text-sm text-mauve mb-5 leading-relaxed">Aesthetic visual assets designed to elevate brands across web, print, and social media.</p>
+          <ul class="space-y-2.5 text-sm text-charcoal/85">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> Adobe Photoshop</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> Canva Pro Layouts</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> Hero Banners &amp; Posts</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> Logos &amp; Product Labels</li>
+          </ul>
+        </div>
+
+        <!-- Skill Card 3: Office Automation -->
+        <div class="bg-white rounded-3xl p-7 border border-blush-200/70 shadow-sm hover:shadow-soft transition-all group">
+          <div class="w-14 h-14 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-file-lines text-2xl"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Office Automation</h3>
+          <p class="text-sm text-mauve mb-5 leading-relaxed">Polished documents, organized spreadsheets, and engaging business presentations.</p>
+          <ul class="space-y-2.5 text-sm text-charcoal/85">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> MS Word Formatting</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> MS Excel Sheets &amp; Charts</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> MS PowerPoint Decks</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> Business Documentation</li>
+          </ul>
+        </div>
+
+        <!-- Skill Card 4: Programming & Tools -->
+        <div class="bg-white rounded-3xl p-7 border border-blush-200/70 shadow-sm hover:shadow-soft transition-all group">
+          <div class="w-14 h-14 rounded-2xl bg-blush-100 text-blush-600 flex items-center justify-center mb-5 group-hover:scale-110 transition-transform">
+            <i class="fa-solid fa-microchip text-2xl"></i>
+          </div>
+          <h3 class="font-serif text-xl font-bold text-charcoal mb-3">Programming &amp; Tools</h3>
+          <p class="text-sm text-mauve mb-5 leading-relaxed">Smart problem-solving combining coding fundamentals with modern AI-assisted workflows.</p>
+          <ul class="space-y-2.5 text-sm text-charcoal/85">
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> Python 3 Basics</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> AI-Assisted Design</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> Creative Prototyping</li>
+            <li class="flex items-center gap-2"><i class="fa-solid fa-check text-blush-500 text-xs"></i> Web Asset Optimization</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 5. PORTFOLIO SHOWCASE SECTION ==================== -->
+  <section id="portfolio" class="py-20 bg-white">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="text-center max-w-2xl mx-auto mb-10">
+        <span class="inline-block text-xs font-semibold uppercase tracking-[0.2em] text-blush-600 mb-3">Selected Works</span>
+        <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mb-4">My Creative Portfolio</h2>
+        <p class="text-charcoal/75">
+          Explore a curated selection of my web design, graphic banners, product labeling, and presentation projects. Click any card for a closer preview.
+        </p>
+      </div>
+
+      <!-- Filter Buttons -->
+      <div class="flex flex-wrap items-center justify-center gap-2.5 mb-12">
+        <button data-filter="all" class="filter-btn active px-5 py-2.5 rounded-full text-sm font-semibold bg-blush-500 text-white shadow-sm transition-all">
+          All Work
+        </button>
+        <button data-filter="web" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-blush-50 text-charcoal/80 hover:bg-blush-100 transition-all">
+          Web Design
+        </button>
+        <button data-filter="banners" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-blush-50 text-charcoal/80 hover:bg-blush-100 transition-all">
+          Banners &amp; Posters
+        </button>
+        <button data-filter="branding" class="filter-btn px-5 py-2.5 rounded-full text-sm font-semibold bg-blush-50 text-charcoal/80 hover:bg-blush-100 transition-all">
+          Labels &amp; Branding
+        </button>
+      </div>
+
+      <!-- Portfolio Grid -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-8">
+
+        <!-- Project 1: Student Career-Guidance Website -->
+        <article
+          class="portfolio-card group cursor-pointer bg-cream rounded-3xl overflow-hidden border border-blush-200/70"
+          data-category="web"
+          data-title="Student Career-Guidance 4-Page Website"
+          data-category-label="Web Design • HTML5 & CSS3"
+          data-desc="A clean, welcoming 4-page responsive website created to help students explore career paths, courses, and guidance resources. Built with semantic HTML5, modern CSS3 grid/flexbox layouts, and intuitive navigation."
+          data-tools="HTML5, CSS3, VS Code, Responsive Design"
+        >
+          <div class="aspect-[4/3] bg-gradient-to-br from-blush-100 via-blush-50 to-white p-5 flex items-center justify-center relative overflow-hidden">
+            <!-- Inline SVG Mockup -->
+            <svg viewBox="0 0 320 220" class="w-full h-full drop-shadow-md rounded-xl">
+              <rect x="0" y="0" width="320" height="220" rx="14" fill="#FFFFFF" />
+              <rect x="0" y="0" width="320" height="28" rx="14" fill="#FDECEF" />
+              <circle cx="18" cy="14" r="4" fill="#E9859E" />
+              <circle cx="32" cy="14" r="4" fill="#F4B4C3" />
+              <circle cx="46" cy="14" r="4" fill="#FAD7DF" />
+              <rect x="20" y="42" width="140" height="16" rx="4" fill="#2D2428" />
+              <rect x="20" y="66" width="115" height="8" rx="3" fill="#C88E99" />
+              <rect x="20" y="80" width="100" height="8" rx="3" fill="#FAD7DF" />
+              <rect x="20" y="102" width="76" height="22" rx="11" fill="#D65C7D" />
+              <rect x="180" y="42" width="120" height="90" rx="10" fill="#FDECEF" />
+              <circle cx="240" cy="78" r="18" fill="#E9859E" opacity="0.6" />
+              <rect x="205" y="106" width="70" height="10" rx="5" fill="#D65C7D" opacity="0.5" />
+              <rect x="20" y="150" width="84" height="52" rx="8" fill="#FFF8F9" stroke="#F4B4C3" />
+              <rect x="118" y="150" width="84" height="52" rx="8" fill="#FFF8F9" stroke="#F4B4C3" />
+              <rect x="216" y="150" width="84" height="52" rx="8" fill="#FFF8F9" stroke="#F4B4C3" />
+              <rect x="30" y="164" width="40" height="6" rx="3" fill="#D65C7D" />
+              <rect x="128" y="164" width="40" height="6" rx="3" fill="#D65C7D" />
+              <rect x="226" y="164" width="40" height="6" rx="3" fill="#D65C7D" />
+            </svg>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-blush-600 shadow-sm">
+              Web Design
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-blush-600 transition-colors mb-1">
+              Student Career-Guidance Website
+            </h3>
+            <p class="text-xs text-mauve">4-Page Responsive Site • HTML5 / CSS3</p>
+          </div>
+        </article>
+
+        <!-- Project 2: NETTLE AQUA Drinking Water Bottle Label -->
+        <article
+          class="portfolio-card group cursor-pointer bg-cream rounded-3xl overflow-hidden border border-blush-200/70"
+          data-category="branding"
+          data-title="NETTLE AQUA Drinking Water Bottle Label"
+          data-category-label="Labels & Branding • Print Design"
+          data-desc="A crisp, refreshing wrap-around drinking water bottle label design for NETTLE AQUA. Focused on clean typography, mineral purity branding, balanced color contrast, and print-ready layout specifications."
+          data-tools="Adobe Photoshop, Canva, Print Branding"
+        >
+          <div class="aspect-[4/3] bg-gradient-to-br from-sky-50 via-white to-blush-50 p-5 flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 320 220" class="w-full h-full drop-shadow-md rounded-xl">
+              <rect x="0" y="0" width="320" height="220" rx="14" fill="#F0F9FF" />
+              <!-- Bottle Label Wrap -->
+              <rect x="24" y="55" width="272" height="110" rx="10" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="2" />
+              <path d="M24 130 Q92 105 160 130 T296 130 L296 165 L24 165 Z" fill="#38BDF8" opacity="0.25" />
+              <path d="M24 142 Q100 120 175 142 T296 138 L296 165 L24 165 Z" fill="#0284C7" opacity="0.45" />
+              <circle cx="80" cy="100" r="24" fill="#E0F2FE" />
+              <path d="M80 82 Q92 98 80 112 Q68 98 80 82 Z" fill="#0284C7" />
+              <text x="118" y="98" font-family="Playfair Display, serif" font-size="22" font-weight="bold" fill="#0C4A6E">NETTLE AQUA</text>
+              <text x="118" y="116" font-family="Inter, sans-serif" font-size="9" letter-spacing="2.5" fill="#0284C7">PURE DRINKING WATER</text>
+              <rect x="118" y="126" width="110" height="6" rx="3" fill="#BAE6FD" />
+            </svg>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-blush-600 shadow-sm">
+              Labels &amp; Branding
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-blush-600 transition-colors mb-1">
+              NETTLE AQUA Bottle Label
+            </h3>
+            <p class="text-xs text-mauve">Product Label • Adobe Photoshop</p>
+          </div>
+        </article>
+
+        <!-- Project 3: Promotional Hero Banner -->
+        <article
+          class="portfolio-card group cursor-pointer bg-cream rounded-3xl overflow-hidden border border-blush-200/70"
+          data-category="banners"
+          data-title="Promotional Website Hero Banner"
+          data-category-label="Banners & Posters • Digital Marketing"
+          data-desc="An eye-catching soft pastel promotional hero banner designed for e-commerce and boutique brands. Features clear visual hierarchy, strong call-to-action placement, and elegant color harmony."
+          data-tools="Adobe Photoshop, Canva, Typography"
+        >
+          <div class="aspect-[4/3] bg-gradient-to-br from-blush-200 via-blush-100 to-cream p-5 flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 320 220" class="w-full h-full drop-shadow-md rounded-xl">
+              <defs>
+                <linearGradient id="bannerGrad" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#FDECEF" />
+                  <stop offset="100%" stop-color="#F4B4C3" />
+                </linearGradient>
+              </defs>
+              <rect x="0" y="0" width="320" height="220" rx="14" fill="url(#bannerGrad)" />
+              <circle cx="255" cy="110" r="70" fill="#FFFFFF" opacity="0.4" />
+              <circle cx="255" cy="110" r="46" fill="#FFFFFF" opacity="0.65" />
+              <text x="26" y="72" font-family="Inter, sans-serif" font-size="10" font-weight="bold" letter-spacing="2" fill="#9B2F4F">NEW COLLECTION</text>
+              <text x="26" y="106" font-family="Playfair Display, serif" font-size="26" font-weight="bold" fill="#2D2428">Glow With</text>
+              <text x="26" y="134" font-family="Playfair Display, serif" font-size="26" font-style="italic" font-weight="bold" fill="#BA3F62">Elegance</text>
+              <rect x="26" y="152" width="104" height="28" rx="14" fill="#BA3F62" />
+              <text x="50" y="170" font-family="Inter, sans-serif" font-size="10" font-weight="bold" fill="#FFFFFF">SHOP NOW</text>
+            </svg>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-blush-600 shadow-sm">
+              Banners &amp; Posters
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-blush-600 transition-colors mb-1">
+              Promotional Hero Banner
+            </h3>
+            <p class="text-xs text-mauve">Web &amp; Campaign Graphic • Photoshop</p>
+          </div>
+        </article>
+
+        <!-- Project 4: Social Media Marketing Post -->
+        <article
+          class="portfolio-card group cursor-pointer bg-cream rounded-3xl overflow-hidden border border-blush-200/70"
+          data-category="banners"
+          data-title="Social Media Marketing Post Series"
+          data-category-label="Banners & Posters • Instagram & Facebook"
+          data-desc="Scroll-stopping square social media posts created for small businesses to boost engagement and promote special offers. Designed with cohesive blush palettes and bold, readable callouts."
+          data-tools="Canva, Adobe Photoshop, Social Media Branding"
+        >
+          <div class="aspect-[4/3] bg-gradient-to-br from-blush-50 to-blush-200/60 p-5 flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 320 220" class="w-full h-full drop-shadow-md rounded-xl">
+              <rect x="0" y="0" width="320" height="220" rx="14" fill="#FFF8F9" />
+              <rect x="75" y="18" width="170" height="184" rx="12" fill="#FFFFFF" stroke="#FAD7DF" stroke-width="2" />
+              <rect x="90" y="34" width="140" height="106" rx="8" fill="#FDECEF" />
+              <circle cx="160" cy="87" r="32" fill="#E9859E" opacity="0.35" />
+              <text x="160" y="83" text-anchor="middle" font-family="Playfair Display, serif" font-size="16" font-weight="bold" fill="#9B2F4F">SPECIAL</text>
+              <text x="160" y="102" text-anchor="middle" font-family="Inter, sans-serif" font-size="13" font-weight="bold" fill="#BA3F62">OFFER 30%</text>
+              <rect x="90" y="152" width="90" height="8" rx="4" fill="#2D2428" />
+              <rect x="90" y="166" width="120" height="6" rx="3" fill="#C88E99" />
+              <rect x="90" y="180" width="60" height="10" rx="5" fill="#D65C7D" />
+            </svg>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-blush-600 shadow-sm">
+              Banners &amp; Posters
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-blush-600 transition-colors mb-1">
+              Social Media Marketing Post
+            </h3>
+            <p class="text-xs text-mauve">Instagram &amp; FB Post • Canva</p>
+          </div>
+        </article>
+
+        <!-- Project 5: Business Presentation Deck -->
+        <article
+          class="portfolio-card group cursor-pointer bg-cream rounded-3xl overflow-hidden border border-blush-200/70"
+          data-category="branding"
+          data-title="Modern Business Presentation Deck"
+          data-category-label="Labels & Branding • MS PowerPoint"
+          data-desc="A sleek corporate pitch deck and company profile presentation built in MS PowerPoint. Combines clean data visualization, soft rose accent slides, and executive-ready typography."
+          data-tools="MS PowerPoint, MS Excel Charts, Layout Design"
+        >
+          <div class="aspect-[4/3] bg-gradient-to-br from-cream to-blush-100 p-5 flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 320 220" class="w-full h-full drop-shadow-md rounded-xl">
+              <rect x="0" y="0" width="320" height="220" rx="14" fill="#FFFFFF" />
+              <rect x="0" y="0" width="108" height="220" rx="14" fill="#FDECEF" />
+              <text x="18" y="65" font-family="Playfair Display, serif" font-size="16" font-weight="bold" fill="#2D2428">Business</text>
+              <text x="18" y="86" font-family="Playfair Display, serif" font-size="16" font-style="italic" font-weight="bold" fill="#BA3F62">Growth</text>
+              <rect x="18" y="102" width="56" height="4" rx="2" fill="#D65C7D" />
+              <rect x="18" y="120" width="72" height="6" rx="3" fill="#C88E99" />
+              <rect x="18" y="132" width="60" height="6" rx="3" fill="#C88E99" opacity="0.6" />
+              <!-- Bar Chart Mockup -->
+              <rect x="135" y="128" width="24" height="52" rx="6" fill="#FAD7DF" />
+              <rect x="172" y="102" width="24" height="78" rx="6" fill="#F4B4C3" />
+              <rect x="209" y="76" width="24" height="104" rx="6" fill="#E9859E" />
+              <rect x="246" y="48" width="24" height="132" rx="6" fill="#D65C7D" />
+              <line x1="125" y1="184" x2="285" y2="184" stroke="#E9859E" stroke-width="2" />
+            </svg>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-blush-600 shadow-sm">
+              Labels &amp; Branding
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-blush-600 transition-colors mb-1">
+              Business Presentation Deck
+            </h3>
+            <p class="text-xs text-mauve">Pitch Slides • MS PowerPoint</p>
+          </div>
+        </article>
+
+        <!-- Project 6: Boutique Landing Page UI -->
+        <article
+          class="portfolio-card group cursor-pointer bg-cream rounded-3xl overflow-hidden border border-blush-200/70"
+          data-category="web"
+          data-title="Boutique Fashion Landing Page Concept"
+          data-category-label="Web Design • Responsive UI"
+          data-desc="A soft, feminine single-page storefront concept designed for clothing and skincare boutiques. Focused on smooth scroll flow, pastel product cards, and mobile-first usability."
+          data-tools="HTML5, CSS3, Tailwind Aesthetic, UI/UX"
+        >
+          <div class="aspect-[4/3] bg-gradient-to-br from-blush-100 to-blush-50 p-5 flex items-center justify-center relative overflow-hidden">
+            <svg viewBox="0 0 320 220" class="w-full h-full drop-shadow-md rounded-xl">
+              <rect x="0" y="0" width="320" height="220" rx="14" fill="#FFFDFB" />
+              <rect x="16" y="16" width="288" height="22" rx="6" fill="#FDECEF" />
+              <rect x="26" y="24" width="60" height="6" rx="3" fill="#BA3F62" />
+              <rect x="16" y="48" width="288" height="72" rx="10" fill="#FAD7DF" opacity="0.7" />
+              <text x="160" y="88" text-anchor="middle" font-family="Playfair Display, serif" font-size="19" font-weight="bold" fill="#2D2428">Blush &amp; Bloom</text>
+              <rect x="16" y="132" width="88" height="72" rx="8" fill="#FFFFFF" stroke="#F4B4C3" />
+              <rect x="116" y="132" width="88" height="72" rx="8" fill="#FFFFFF" stroke="#F4B4C3" />
+              <rect x="216" y="132" width="88" height="72" rx="8" fill="#FFFFFF" stroke="#F4B4C3" />
+              <rect x="24" y="140" width="72" height="36" rx="5" fill="#FDECEF" />
+              <rect x="124" y="140" width="72" height="36" rx="5" fill="#FDECEF" />
+              <rect x="224" y="140" width="72" height="36" rx="5" fill="#FDECEF" />
+              <rect x="24" y="184" width="44" height="6" rx="3" fill="#D65C7D" />
+              <rect x="124" y="184" width="44" height="6" rx="3" fill="#D65C7D" />
+              <rect x="224" y="184" width="44" height="6" rx="3" fill="#D65C7D" />
+            </svg>
+            <span class="absolute top-3 right-3 px-3 py-1 rounded-full bg-white/90 text-[11px] font-semibold text-blush-600 shadow-sm">
+              Web Design
+            </span>
+          </div>
+          <div class="p-6">
+            <h3 class="font-serif text-lg font-bold text-charcoal group-hover:text-blush-600 transition-colors mb-1">
+              Boutique Landing Page UI
+            </h3>
+            <p class="text-xs text-mauve">Responsive Concept • HTML5 / CSS3</p>
+          </div>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== 6. FREELANCER TRUST & ORDER SECTION ==================== -->
+  <section class="py-20 bg-gradient-to-br from-blush-100 via-blush-50 to-blush-100/80 border-y border-blush-200/70">
+    <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 text-center">
+      <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white text-blush-600 text-xs font-semibold shadow-sm mb-5">
+        <i class="fa-solid fa-shield-halved"></i> Safe &amp; Secure Ordering
+      </span>
+      <h2 class="font-serif text-3xl sm:text-4xl font-bold text-charcoal mb-4">
+        Ready to Start Your Project?
+      </h2>
+      <p class="text-charcoal/80 max-w-2xl mx-auto mb-12">
+        Order confidently through my official <strong>Freelancer.com</strong> profile (`anastasias76`). Follow three simple steps to bring your website or design idea to life:
+      </p>
+
+      <!-- 3-Step Grid -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-6 mb-12">
+        <div class="bg-white/90 rounded-3xl p-7 border border-blush-200/60 shadow-sm">
+          <div class="w-12 h-12 mx-auto rounded-full bg-blush-500 text-white font-serif text-xl font-bold flex items-center justify-center mb-4 shadow-sm">
+            1
+          </div>
+          <h3 class="font-serif text-xl font-bold text-charcoal mb-2">View My Creative Work</h3>
+          <p class="text-sm text-mauve leading-relaxed">Browse my portfolio above to see my web design, banners, and CIT-powered skills.</p>
+        </div>
+
+        <div class="bg-white/90 rounded-3xl p-7 border border-blush-200/60 shadow-sm">
+          <div class="w-12 h-12 mx-auto rounded-full bg-blush-500 text-white font-serif text-xl font-bold flex items-center justify-center mb-4 shadow-sm">
+            2
+          </div>
+          <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Share Project Details</h3>
+          <p class="text-sm text-mauve leading-relaxed">Tell me your goals, preferred colors, and deadline so I can plan the perfect design.</p>
+        </div>
+
+        <div class="bg-white/90 rounded-3xl p-7 border border-blush-200/60 shadow-sm">
+          <div class="w-12 h-12 mx-auto rounded-full bg-blush-500 text-white font-serif text-xl font-bold flex items-center justify-center mb-4 shadow-sm">
+            3
+          </div>
+          <h3 class="font-serif text-xl font-bold text-charcoal mb-2">Safe Order on Freelancer</h3>
+          <p class="text-sm text-mauve leading-relaxed">Place your order securely on Freelancer.com with milestone protection and fast updates.</p>
+        </div>
+      </div>
+
+      <a
+        href="https://www.freelancer.pk/u/anastasias76"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="inline-flex items-center gap-3 bg-gradient-to-r from-blush-500 to-blush-600 hover:from-blush-600 hover:to-blush-700 text-white font-semibold px-9 py-4 rounded-full shadow-soft transition-all hover:scale-105 text-base"
+      >
+        <i class="fa-solid fa-bag-shopping"></i>
+        Order Now on Freelancer (@anastasias76)
+      </a>
+    </div>
+  </section>
+
+  <!-- ==================== 7. CONTACT & FOOTER ==================== -->
+  <footer id="contact" class="bg-cream pt-20 pb-10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 pb-16 border-b border-blush-200/70">
+        <!-- Left Info -->
+        <div class="lg:col-span-5">
+          <div class="flex items-center gap-2.5 mb-5">
+            <span class="w-10 h-10 rounded-full bg-gradient-to-br from-blush-300 to-blush-500 flex items-center justify-center text-white font-serif font-bold">
+              AS
+            </span>
+            <span class="font-serif text-2xl font-bold text-charcoal">Anastasia Samuel</span>
+          </div>
+          <p class="text-charcoal/75 leading-relaxed mb-6">
+            Have a website, banner, logo, or product label in mind? Send me a quick message here or reach out directly on Freelancer for the fastest response.
+          </p>
+
+          <a
+            href="https://www.freelancer.pk/u/anastasias76"
+            target="_blank"
+            rel="noopener noreferrer"
+            class="inline-flex items-center gap-3 p-4 rounded-2xl bg-white border border-blush-200 hover:border-blush-400 shadow-sm transition-all w-full sm:w-auto"
+          >
+            <span class="w-11 h-11 rounded-xl bg-blush-100 text-blush-600 flex items-center justify-center">
+              <i class="fa-solid fa-globe text-lg"></i>
+            </span>
+            <div>
+              <p class="text-xs text-mauve font-medium">Official Freelancer Profile</p>
+              <p class="text-sm font-bold text-charcoal">freelancer.pk/u/anastasias76</p>
+            </div>
+          </a>
+        </div>
+
+        <!-- Right Quick Message Form -->
+        <div class="lg:col-span-7">
+          <div class="bg-white rounded-3xl p-7 sm:p-8 border border-blush-200/70 shadow-sm">
+            <h3 class="font-serif text-2xl font-bold text-charcoal mb-2">Send a Quick Message</h3>
+            <p class="text-sm text-mauve mb-6">Demo inquiry form — for active project orders, please message me on Freelancer.</p>
+
+            <form id="contact-form" class="space-y-4">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+                <div>
+                  <label for="name" class="block text-xs font-semibold text-charcoal mb-1.5">Your Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    required
+                    placeholder="e.g. Sarah Ahmed"
+                    class="w-full px-4 py-3 rounded-xl bg-blush-50/60 border border-blush-200 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400 transition-all"
+                  />
+                </div>
+                <div>
+                  <label for="email" class="block text-xs font-semibold text-charcoal mb-1.5">Email Address</label>
+                  <input
+                    type="email"
+                    id="email"
+                    required
+                    placeholder="you@example.com"
+                    class="w-full px-4 py-3 rounded-xl bg-blush-50/60 border border-blush-200 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400 transition-all"
+                  />
+                </div>
+              </div>
+              <div>
+                <label for="message" class="block text-xs font-semibold text-charcoal mb-1.5">Project Details</label>
+                <textarea
+                  id="message"
+                  rows="3"
+                  required
+                  placeholder="Tell me about your website, banner, or label project..."
+                  class="w-full px-4 py-3 rounded-xl bg-blush-50/60 border border-blush-200 text-sm focus:outline-none focus:ring-2 focus:ring-blush-400 transition-all resize-none"
+                ></textarea>
+              </div>
+              <button
+                type="submit"
+                class="w-full sm:w-auto inline-flex items-center justify-center gap-2 bg-gradient-to-r from-blush-500 to-blush-600 hover:from-blush-600 hover:to-blush-700 text-white font-semibold px-7 py-3.5 rounded-full shadow-soft transition-all"
+              >
+                <i class="fa-solid fa-paper-plane text-xs"></i>
+                Send Message
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+
+      <!-- Copyright Bar -->
+      <div class="pt-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-xs text-mauve">
+        <p>&copy; 2026 <strong class="text-charcoal">Anastasia Samuel</strong>. All rights reserved.</p>
+        <p>Crafted with <i class="fa-solid fa-heart text-blush-500 mx-0.5"></i> &amp; CIT Creative Skills</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ==================== LIGHTBOX MODAL ==================== -->
+  <div id="lightbox-modal" class="fixed inset-0 z-[100] hidden items-center justify-center bg-charcoal/70 backdrop-blur-sm p-4">
+    <div class="relative w-full max-w-2xl bg-white rounded-3xl shadow-2xl overflow-hidden border border-blush-200">
+      <!-- Close Button -->
+      <button
+        id="lightbox-close"
+        aria-label="Close Preview"
+        class="absolute top-4 right-4 z-10 w-10 h-10 rounded-full bg-white/90 hover:bg-blush-100 text-charcoal flex items-center justify-center shadow-md transition-colors"
+      >
+        <i class="fa-solid fa-xmark text-lg"></i>
+      </button>
+
+      <!-- Dynamic Preview Area -->
+      <div id="lightbox-preview" class="bg-blush-50 p-6 sm:p-8 flex items-center justify-center max-h-[50vh] overflow-hidden"></div>
+
+      <!-- Project Info -->
+      <div class="p-6 sm:p-8">
+        <span id="lightbox-category" class="inline-block text-xs font-semibold uppercase tracking-wider text-blush-600 mb-2"></span>
+        <h3 id="lightbox-title" class="font-serif text-2xl font-bold text-charcoal mb-3"></h3>
+        <p id="lightbox-desc" class="text-sm text-charcoal/80 leading-relaxed mb-4"></p>
+        <p class="text-xs text-mauve mb-6"><strong>Tools &amp; Skills:</strong> <span id="lightbox-tools"></span></p>
+        <a
+          href="https://www.freelancer.pk/u/anastasias76"
+          target="_blank"
+          rel="noopener noreferrer"
+          class="inline-flex items-center gap-2 bg-gradient-to-r from-blush-500 to-blush-600 text-white text-sm font-semibold px-6 py-3 rounded-full shadow-soft hover:scale-105 transition-transform"
+        >
+          <i class="fa-solid fa-sparkles"></i>
+          Order Similar Project on Freelancer
+        </a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== TOAST NOTIFICATION ==================== -->
+  <div id="toast" class="fixed bottom-6 right-6 z-[110] max-w-sm bg-white border border-blush-200 rounded-2xl shadow-xl p-4 flex items-start gap-3">
+    <span class="w-9 h-9 rounded-full bg-blush-100 text-blush-600 flex items-center justify-center shrink-0">
+      <i class="fa-solid fa-check"></i>
+    </span>
+    <div>
+      <p class="text-sm font-bold text-charcoal">Message Received!</p>
+      <p class="text-xs text-mauve mt-0.5 leading-relaxed">
+        Thank you for reaching out! For fast orders, please message me directly on
+        <a href="https://www.freelancer.pk/u/anastasias76" target="_blank" rel="noopener noreferrer" class="text-blush-600 font-semibold underline">Freelancer.com</a>.
+      </p>
+    </div>
+  </div>
+
+  <!-- ==================== INTERACTIVE JAVASCRIPT ==================== -->
+  <script>
+    document.addEventListener('DOMContentLoaded', () => {
+      // 1. Mobile Navigation Toggle
+      const menuBtn = document.getElementById('mobile-menu-btn');
+      const mobileMenu = document.getElementById('mobile-menu');
+      const menuIcon = document.getElementById('mobile-menu-icon');
+      const mobileLinks = document.querySelectorAll('.mobile-link');
+
+      menuBtn.addEventListener('click', () => {
+        const isHidden = mobileMenu.classList.toggle('hidden');
+        menuIcon.className = isHidden ? 'fa-solid fa-bars text-lg' : 'fa-solid fa-xmark text-lg';
+      });
+
+      mobileLinks.forEach(link => {
+        link.addEventListener('click', () => {
+          mobileMenu.classList.add('hidden');
+          menuIcon.className = 'fa-solid fa-bars text-lg';
+        });
+      });
+
+      // 2. Portfolio Category Filtering
+      const filterBtns = document.querySelectorAll('.filter-btn');
+      const portfolioCards = document.querySelectorAll('.portfolio-card');
+
+      filterBtns.forEach(btn => {
+        btn.addEventListener('click', () => {
+          const filter = btn.getAttribute('data-filter');
+
+          // Update active button style
+          filterBtns.forEach(b => {
+            b.classList.remove('active', 'bg-blush-500', 'text-white', 'shadow-sm');
+            b.classList.add('bg-blush-50', 'text-charcoal/80');
+          });
+          btn.classList.add('active', 'bg-blush-500', 'text-white', 'shadow-sm');
+          btn.classList.remove('bg-blush-50', 'text-charcoal/80');
+
+          // Filter cards
+          portfolioCards.forEach(card => {
+            const category = card.getAttribute('data-category');
+            if (filter === 'all' || category === filter) {
+              card.classList.remove('hidden-item');
+            } else {
+              card.classList.add('hidden-item');
+            }
+          });
+        });
+      });
+
+      // 3. Portfolio Lightbox Modal
+      const lightbox = document.getElementById('lightbox-modal');
+      const lightboxClose = document.getElementById('lightbox-close');
+      const lightboxPreview = document.getElementById('lightbox-preview');
+      const lightboxTitle = document.getElementById('lightbox-title');
+      const lightboxCategory = document.getElementById('lightbox-category');
+      const lightboxDesc = document.getElementById('lightbox-desc');
+      const lightboxTools = document.getElementById('lightbox-tools');
+
+      portfolioCards.forEach(card => {
+        card.addEventListener('click', () => {
+          const svg = card.querySelector('svg');
+          lightboxPreview.innerHTML = svg ? svg.outerHTML : '';
+          const previewSvg = lightboxPreview.querySelector('svg');
+          if (previewSvg) {
+            previewSvg.classList.add('max-h-[40vh]', 'w-auto');
+          }
+
+          lightboxTitle.textContent = card.getAttribute('data-title');
+          lightboxCategory.textContent = card.getAttribute('data-category-label');
+          lightboxDesc.textContent = card.getAttribute('data-desc');
+          lightboxTools.textContent = card.getAttribute('data-tools');
+
+          lightbox.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+
+      const closeLightbox = () => {
+        lightbox.classList.remove('active');
+        document.body.style.overflow = '';
+      };
+
+      lightboxClose.addEventListener('click', closeLightbox);
+      lightbox.addEventListener('click', (e) => {
+        if (e.target === lightbox) closeLightbox();
+      });
+      document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape' && lightbox.classList.contains('active')) {
+          closeLightbox();
+        }
+      });
+
+      // 4. Contact Form Demo Submission + Toast Notification
+      const contactForm = document.getElementById('contact-form');
+      const toast = document.getElementById('toast');
+      let toastTimeout;
+
+      contactForm.addEventListener('submit', (e) => {
+        e.preventDefault();
+        contactForm.reset();
+
+        toast.classList.add('show');
+        clearTimeout(toastTimeout);
+        toastTimeout = setTimeout(() => {
+          toast.classList.remove('show');
+        }, 5500);
+      });
+    });
+  </script>
+</body>
+</html>
